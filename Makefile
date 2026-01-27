@@ -8,39 +8,23 @@ help:
 	@echo "  make build            - Build images."
 	@echo "  make check            - Check code quality with ruff."
 	@echo "  make check-all        - Run checks and tests."
-	@echo "  make down             - Stop and remove containers."
 	@echo "  make format           - Format code."
-	@echo "  make review           - Check the code in the cli by running CodeRabbit."
-	@echo "  make run              - Run service."
-	@echo "  make shell            - Open Django shell."
 	@echo "  make test             - Run tests."
 	@echo "  make help             - Display this help message."
 
 bash:
-	  $(DC) run --rm -it app bash
+	  $(DC) run --rm -it app bash -c "uv pip install -e . && exec bash"
 
 build:
 	  $(DC) build
 
 check:
-	  $(DC) run --rm app bash -c "ruff format --check . && ruff check . && flake8 . && uv lock --check"
+	  $(DC) run --rm app bash -c "ruff format --check . && ruff check . && uv lock --check"
 
 check-all: check test
 
-down:
-	  $(DC) down
-
 format:
 	  $(DC) run --rm app bash -c "ruff check --select I --fix . && ruff format ."
-
-review:
-	  coderabbit review --prompt-only
-
-run:
-	  $(DC) up
-
-shell:
-	  $(DC) run --rm -it app bash -c "swoext shell"
 
 test:
 	  $(DC) run --rm app pytest $(if $(args),$(args),.)

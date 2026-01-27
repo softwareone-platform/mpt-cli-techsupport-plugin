@@ -1,6 +1,6 @@
 FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim AS base
 
-WORKDIR /extension
+WORKDIR /techsupport
 
 RUN uv venv /opt/venv
 
@@ -21,7 +21,7 @@ CMD ["swoext", "run"]
 FROM build AS prod
 
 RUN groupadd -r appuser && useradd -r -g appuser appuser && \
-    chown -R appuser:appuser /extension /opt/venv
+  chown -R appuser:appuser /techsupport /opt/venv
 
 USER appuser
 
