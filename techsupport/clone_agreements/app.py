@@ -38,6 +38,11 @@ def clone(
         to_account.environment,
     )
 
-    agreement = mpt_client.commerce.agreements.get(agreement_id)
+    agreement_first_account = mpt_client.commerce.agreements.get(agreement_id)
+    agreement_second_account = to_account_mpt_client.commerce.agreements.get(
+        agreement_id
+    )
 
-    console.print(f"Found agreement: {agreement.id}")
+    console.print(
+        f"Found agreement: {agreement_first_account.id} and {agreement_second_account.id}"
+    )

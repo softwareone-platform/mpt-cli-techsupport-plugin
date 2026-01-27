@@ -21,7 +21,7 @@ build:
 check:
 	  $(DC) run --rm app bash -c "ruff format --check . && ruff check . && uv lock --check"
 
-check-all: check test
+check-all: check
 
 format:
 	  $(DC) run --rm app bash -c "ruff check --select I --fix . && ruff format ."

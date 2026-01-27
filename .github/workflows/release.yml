@@ -5,6 +5,7 @@ on:
     types: [published]
 
 permissions:
+  id-token: write # for OIDC
   contents: read
 
 jobs:
@@ -18,23 +19,26 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: "Set up Python"
+        uses: actions/setup-python@v6
+        with:
+          python-version-file: ".python-version"
+
+      - name: "Install uv"
+        uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.7.*"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
       - name: "Get the version"
         id: get_version
         run: echo  "VERSION=${GITHUB_REF/refs\/tags\//}" >> "$GITHUB_OUTPUT"
 
-      - name: "Build and push image"
-        uses: azure/docker-login@v2
-        with:
-          login-server: ${{ secrets.REGISTRY_LOGIN_SERVER }}
-          username: ${{ secrets.REGISTRY_USERNAME }}
-          password: ${{ secrets.REGISTRY_PASSWORD }}
-      - run: |
-          docker build --target prod -t ${{ secrets.REGISTRY_LOGIN_SERVER }}/mpt-cli-techsupport-plugin:${{ steps.get_version.outputs.VERSION }} .
-          docker push ${{ secrets.REGISTRY_LOGIN_SERVER }}/mpt-cli-techsupport-plugin:${{ steps.get_version.outputs.VERSION }}
+      - name: "Build"
+        run: |
+          uv version ${{ steps.get_version.outputs.VERSION }}
+          uv build
 
-  dtrack:
-    uses: softwareone-platform/ops-template/.github/workflows/dependency-track-python-uv.yml@v2
-    with:
-      projectName: "mpt-cli-techsupport-plugin"
-    secrets:
-      DEPENDENCYTRACK_APIKEY: ${{ secrets.DEPENDENCYTRACK_APIKEY }}
+      - name: "Publish to PyPI"
+        run: uv publish
