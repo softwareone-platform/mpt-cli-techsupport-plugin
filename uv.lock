@@ -303,7 +303,7 @@ wheels = [
 
 [[package]]
 name = "mpt-cli"
-version = "5.3.1"
+version = "5.4.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "dependency-injector" },
@@ -316,9 +316,9 @@ dependencies = [
     { name = "requests-toolbelt" },
     { name = "typer" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/38/f7/43a49b3ee91fbdd075995de9536eae58fcb5b71bb70959d6ce11470367cd/mpt_cli-5.3.1.tar.gz", hash = "sha256:d5ca1c3e51b5cfeff3177295567acb982d4ff6e7c330b7a5f22b27747656e05a", size = 90032, upload-time = "2026-01-27T15:40:43.863Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/40/f1/d9412cd89bfceec1539b21adf6d148af5ffb9beb8ecaf4cf33f617c16e02/mpt_cli-5.4.0.tar.gz", hash = "sha256:617a633ae2e3c8d7241d784728fb73cccdeafa4fdf7268e68df8a23fc76eda3c", size = 90735, upload-time = "2026-02-12T20:31:05.49Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f4/08/b3ed085829c58b792a94cbfcf7ac9a8e3512a6e372aea00356dce6ed63dd/mpt_cli-5.3.1-py3-none-any.whl", hash = "sha256:e31b5f2bcf15cc6ab47c194a9d7cc206608f0d4e6e9087d2653a6e2d26673cc9", size = 145383, upload-time = "2026-01-27T15:40:42.858Z" },
+    { url = "https://files.pythonhosted.org/packages/21/7c/56e081e970eb9543eef3ca6f7f3f11aca19b82bac4911c68fad6d1ebacc0/mpt_cli-5.4.0-py3-none-any.whl", hash = "sha256:d37c87732513af7526a4740342eabf5822bd83484b376dff9aa5da1be14a99c4", size = 145997, upload-time = "2026-02-12T20:31:03.969Z" },
 ]
 
 [[package]]
@@ -341,7 +341,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "mpt-api-client", specifier = "==5.0.*" },
-    { name = "mpt-cli", specifier = "==5.3.*" },
+    { name = "mpt-cli", specifier = ">=5.3,<5.5" },
     { name = "typer", specifier = "==0.21.*" },
 ]
 

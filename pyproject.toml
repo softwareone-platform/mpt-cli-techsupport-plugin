@@ -8,7 +8,7 @@ readme = "README.md"
 license = {text = "Apache-2.0 license"}
 
 dependencies = [
-  "mpt-cli==5.3.*",
+  "mpt-cli>=5.3,<5.5",
   "mpt-api-client==5.0.*",
   "typer==0.21.*",
 ]
