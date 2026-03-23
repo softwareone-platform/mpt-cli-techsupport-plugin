@@ -19,8 +19,8 @@ techsupport = "techsupport.app:app"
 [dependency-groups]
 dev = [
   "pytest==9.0.*",
-  "pytest-cov==7.0.*",
-  "ruff==0.14.*", # force ruff version to have same formatting everywhere, also update in pre-commit config
+  "pytest-cov>=7.0,<7.2",
+  "ruff>=0.14,<0.16", # force ruff version to have same formatting everywhere, also update in pre-commit config
 ]
 
 [tool.hatch.build.targets.sdist]
